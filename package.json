@@ -1,0 +1,27 @@
+{
+  "name": "galia-cafeteria-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Landing page oficial de GALIA Cafetería",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "preview:lan": "node scripts/preview-lan.mjs",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "3.4.17",
+    "vite": "^6.1.0"
+  }
+}

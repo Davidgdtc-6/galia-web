@@ -1,0 +1,11 @@
+# Dependencias
+node_modules/
+
+# Build (lo genera GitHub Actions en cada despliegue)
+dist/
+
+# Sistema / editor
+.DS_Store
+*.local
+.vscode/
+.idea/
