@@ -67,7 +67,17 @@ function sync() {
     }
 
     git(["push", "origin", "HEAD:main"]);
-    log("Push completado. GitHub Pages se actualizará en unos segundos.");
+    log("Push a main completado.");
+
+    try {
+      execFileSync(process.execPath, [path.join(repo, "scripts/deploy.mjs")], {
+        cwd: repo,
+        stdio: "inherit",
+      });
+      log("Sitio publicado. GitHub Pages se actualizará en unos segundos.");
+    } catch (error) {
+      log(`Publicación falló: ${(error.message || "").toString().trim()}`);
+    }
   } catch (error) {
     log(`ERROR: ${(error.stderr || error.message || "").toString().trim()}`);
   } finally {

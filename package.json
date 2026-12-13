@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "preview:lan": "node scripts/preview-lan.mjs",
+    "deploy": "node scripts/deploy.mjs",
     "lint": "eslint ."
   },
   "dependencies": {

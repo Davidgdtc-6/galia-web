@@ -6,7 +6,8 @@ Landing page oficial de **GALIA Cafetería**, construida con React 19 + Vite + T
 
 https://davidgdtc-6.github.io/galia-web/
 
-Cada push a `main` compila y publica el sitio automáticamente mediante GitHub Actions y GitHub Pages.
+Cada cambio se compila y se publica automáticamente: el código vive en `main` y la
+versión compilada se sube a la rama `gh-pages`, que GitHub Pages sirve como sitio.
 
 ## Desarrollo local
 
@@ -20,8 +21,8 @@ npm run preview    # sirve la versión compilada
 ## Actualización automática a GitHub
 
 El proyecto incluye `scripts/autogit.mjs`, un vigilante que detecta los cambios guardados
-en la carpeta y, tras 8 segundos sin actividad, ejecuta `git add`, `git commit` y
-`git push` a `main`. GitHub Actions se encarga de publicar la nueva versión.
+en la carpeta y, tras 8 segundos sin actividad, ejecuta `git add`, `git commit`, `git push`
+a `main` y compila/publica el sitio en la rama `gh-pages`.
 
 Se ejecuta al iniciar sesión mediante el agente de macOS
 `~/Library/LaunchAgents/com.davidgalia.autogit.plist`.
@@ -43,5 +44,5 @@ launchctl kickstart -k gui/$(id -u)/com.davidgalia.autogit
 
 - `src/` — componentes, datos del sitio y estilos.
 - `public/` — imágenes, fuentes y archivos estáticos.
-- `scripts/` — utilidades de desarrollo y automatización.
-- `.github/workflows/deploy.yml` — despliegue automático a GitHub Pages.
+- `scripts/` — utilidades de desarrollo, auto-commit (`autogit.mjs`) y publicación (`deploy.mjs`).
+- `.gitignore` — excluye `node_modules/` y `dist/`; la rama `gh-pages` guarda solo lo compilado.
