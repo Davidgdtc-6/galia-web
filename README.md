@@ -40,6 +40,12 @@ tail -f ~/Library/Logs/galia-autogit.log
 launchctl kickstart -k gui/$(id -u)/com.davidgalia.autogit
 ```
 
+## Stack
+
+- React 19 + Vite 6
+- Tailwind CSS 3
+- GSAP para animaciones
+
 ## Estructura
 
 - `src/` — componentes, datos del sitio y estilos.
